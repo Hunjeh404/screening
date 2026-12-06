@@ -1,10 +1,7 @@
 const assert=require('node:assert/strict');
-const {tradingViewUrl,esc,card,priorityGroups,listHtml,tabStocks,hasValuationBasis}=require('../docs/app.js');
-assert.match(tradingViewUrl('ABC','Android'),/^intent:\/\//);
-assert.ok(tradingViewUrl('ABC','Android').includes('package=com.tradingview.tradingviewapp;'));
-assert.ok(tradingViewUrl('ABC','Android').includes('S.browser_fallback_url=https%3A%2F%2F'));
-assert.equal(tradingViewUrl('BRK.B','iPhone'),'https://www.tradingview.com/chart/?symbol=BRK.B');
-assert.equal(tradingViewUrl('005930','Windows'),'https://www.tradingview.com/chart/?symbol=005930');
+const {chartUrl,esc,card,priorityGroups,listHtml,tabStocks,hasValuationBasis}=require('../docs/app.js');
+assert.equal(chartUrl('BRK.B'),'https://chartjet.web.app/?s=BRK.B');
+assert.equal(chartUrl('005930'),'https://chartjet.web.app/?s=005930');
 assert.equal(esc('<script>'), '&lt;script&gt;');
 const s={state:'BUY',code:'ABC',name:'A<script>',market:'NYSE American',latest_q:'2026Q2',valuation:'LOW'};
 const html=card(s);assert.ok(!html.includes('<script>'));assert.ok(!html.includes('details class="card" open'));
