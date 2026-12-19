@@ -49,7 +49,7 @@ const server=http.createServer((req,res)=>{
  assert.equal(await page.locator('#tag-dialog').getAttribute('open'),null);
  const heading=await first.evaluate(el=>{const name=el.querySelector('.name').getBoundingClientRect(),ticker=el.querySelector('.ticker-actions').getBoundingClientRect(),row=el.querySelector('.top').getBoundingClientRect();return {sameRow:Math.abs((name.top+name.bottom)/2-(ticker.top+ticker.bottom)/2)<1,right:Math.abs(ticker.right-row.right)<1};});
  assert.deepEqual(heading,{sameRow:true,right:true});
- assert.match(await first.locator('.name').getAttribute('href'),/^intent:/);
+ assert.match(await first.locator('.name').getAttribute('href'),/^https:\/\/chartjet\.web\.app\//);
  await first.locator('.distances').click();assert.equal(await first.getAttribute('open'),'');
  assert.equal(await first.locator('.returns .m').count(),3);
  await page.locator('#qqq:not([hidden])').waitFor();
